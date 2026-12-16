@@ -50,11 +50,25 @@
 
 .career-node {
     position : relative;
-    right : 100vw;
     height: 16vw;
     width:80vw;
     background:#2f3b42;
-    margin-top:2vh;
+    margin: 2vh auto 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .career-path-waiting .career-node {
+        transform: translateX(-100vw);
+    }
+
+    .career-path-entered .career-node {
+        animation: career-node-enter 900ms cubic-bezier(.2, .85, .3, 1.12) backwards;
+    }
+}
+
+@keyframes career-node-enter {
+    from { transform: translateX(-100vw); }
+    to { transform: translateX(0); }
 }
 
 .node-text {

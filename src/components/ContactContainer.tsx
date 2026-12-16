@@ -1,6 +1,5 @@
 import  GithubIcon  from "../resources/github.svg";
 import LinkedinIcon from "../resources/linkedin.svg"
-import MailIcon from "../resources/envelope-fill.svg";
 
 
 

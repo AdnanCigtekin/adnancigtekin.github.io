@@ -1,18 +1,27 @@
-import HuaweiIcon from "../resources/huawei-icon.jpeg"
-import ObssIcon from "../resources/obss-icon.jpeg"
-import OtosanIcon from "../resources/otosan-icon.jpeg"
-import KafeinIcon from "../resources/kafein-icon.jpeg"
-import SisalIcon from "../resources/sisal-icon.jpeg"
+import HuaweiIcon from "../resources/huawei-icon.webp"
+import ObssIcon from "../resources/obss-icon.webp"
+import OtosanIcon from "../resources/otosan-icon.webp"
+import KafeinIcon from "../resources/kafein-icon.webp"
+import SisalIcon from "../resources/sisal-icon.webp"
+import TurkcellIcon from "../resources/turkcell-icon.webp"
 
 
 export const careerInformation = [
     {
+        "Company" : "Turkcell",
+        "StartDate" : "Feb 2025",
+        "EndDate" : "Ongoing",
+        "Title" : "Senior Developer",
+        "LogoUrl" : TurkcellIcon,
+        "JobDescription" : "Worked on the billing infrastructure for Superonline and other Turkcell Group companies."
+    },
+    {
         "Company" : "Sisal",
         "StartDate" : "Sep 2023",
-        "EndDate" : "Ongoing",
+        "EndDate" : "Jan 2025",
         "Title" : "Software Engineer",
         "LogoUrl" : SisalIcon,
-        "JobDescription" : "I am responsible for development and maintenance of 'millipiyangoonline.com'"
+        "JobDescription" : "I was responsible for developing and maintaining millipiyangoonline.com."
     },
     {
         "Company" : "Kafein",

@@ -1,54 +1,29 @@
-
-// @ts-ignore
-import ReactAnime from 'react-animejs'
+import { useEffect, useRef, useState } from "react";
 import { CareerNode } from "./CareerNode";
 import { careerInformation } from "../consts/careerInformation";
-import { useEffect, useState } from 'react';
-import { CheckInViewport } from "../utility/CheckInViewport";
 
 export const CareerPath = () => {
-    const {Anime,stagger} = ReactAnime
-    const [scrolledTo,setScrolledTo] = useState(false);
-    const [showPath,setShowPath] = useState(false);
-    
-    useEffect(() => {
-        const myItem = document.querySelector('#career-path');
-        document.addEventListener('scroll', function (){
-              setScrolledTo(CheckInViewport(myItem))
-        })
-      },[])
+    const section = useRef<HTMLElement>(null);
+    const [entered, setEntered] = useState(() => typeof IntersectionObserver === "undefined");
 
     useEffect(() => {
-        if(scrolledTo !== undefined && scrolledTo === true)
-            setShowPath(true)
-    },[scrolledTo])
+        if (typeof IntersectionObserver === "undefined") return;
 
-    const careerNodeAmount = careerInformation.length * 20;
-
-
-    return <div >
-        <div id="career-path"></div>
-        {showPath === false ? 
-        <div style={{width:'10px',height:`${careerNodeAmount}vw`}}></div>
-
-            :
-            <Anime
-            initial={[
-                {
-                targets:"#Node",
-                translateX : '109.5vw',
-                easing: "spring",
-                delay : stagger(500) 
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                setEntered(true);
+                observer.disconnect();
             }
-        ]}
-        >
-            {careerInformation.map((element) =><CareerNode info={element}></CareerNode>
-            
-            )}
-        </Anime>
-        
-        }
+        }, { rootMargin: "0px 0px -1px 0px" });
+        observer.observe(section.current);
+        return () => observer.disconnect();
+    }, []);
 
-    </div>
-}
-
+    return (
+        <section id="career-path" aria-label="Work experience" className={entered ? "career-path-entered" : "career-path-waiting"} ref={section}>
+            {careerInformation.map((job, index) => (
+                <CareerNode key={`${job.Company}-${job.StartDate}`} info={job} delay={index * 500} />
+            ))}
+        </section>
+    );
+};

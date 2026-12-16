@@ -4,8 +4,8 @@ import {CareerInfoInterface} from "../interfaces/CareerInfoInterface";
 
 
 
-export const CareerNode = (careerInfo:CareerInfoInterface) => {
-    return <div id="Node" className="career-node">
+export const CareerNode = (careerInfo: CareerInfoInterface & { delay: number }) => {
+    return <div className="career-node" style={{ animationDelay: `${careerInfo.delay}ms` }}>
         <div className="node-text">
                 <div style={{float:'left'}}>
                     <img className="node-image" src={careerInfo.info.LogoUrl} alt="Company Icon"></img>

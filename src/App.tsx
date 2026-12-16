@@ -1,10 +1,10 @@
+import { Tour } from "./components/Tour";
 import "./App.css";
 import { CareerPath } from "./components/CareerPath";
 import { TitleContainer } from "./components/TitleContainer";
 import { ProfilePictureContainer } from "./components/ProfilePictureContainer";
 import { ContactContainer } from "./components/ContactContainer";
 import ArrowDown from "./resources/chevron-double-down.svg";
-import { GithubContribution } from "./components/GithubContribution";
 
 function App() {
   return (
@@ -13,6 +13,7 @@ function App() {
         <ProfilePictureContainer></ProfilePictureContainer>
         <h1 className="my-name">Adnan Çığtekin</h1>
         <TitleContainer revealSpeed={75}></TitleContainer>
+        <Tour />
         <div  className="contact-container">
           <ContactContainer></ContactContainer>
         </div>
