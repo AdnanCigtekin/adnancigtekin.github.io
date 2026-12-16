@@ -13,7 +13,7 @@ export const CareerNode = (careerInfo: CareerInfoInterface & { delay: number }) 
                 <div style={{marginLeft:'25vw'}}>
                     <p className="company-text">{careerInfo.info.Company}</p>
                     <p className="title-text">{careerInfo.info.Title}</p>
-                    <p className="date-text">{careerInfo.info.StartDate}-{careerInfo.info.EndDate}</p>
+                    <p className="date-text">{`${careerInfo.info.StartDate}-${careerInfo.info.EndDate}`}</p>
                 </div>
 
         </div>

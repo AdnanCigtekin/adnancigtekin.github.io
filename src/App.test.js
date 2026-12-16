@@ -1,8 +1,27 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
 import App from './App';
 import turkcellLogo from './resources/turkcell-icon.webp';
 
 jest.mock('./components/city', () => ({ startCity: () => () => {} }));
+
+test('hydrates the complete static profile without replacing its content', () => {
+  const container = document.body.appendChild(document.createElement('div'));
+  container.innerHTML = renderToString(<App />);
+
+  const profile = within(container);
+  const name = profile.getByRole('heading', { name: 'Adnan Çığtekin' });
+  const title = profile.getByText('Computer Engineer');
+  const history = profile.getByRole('region', { name: 'Work experience' });
+  expect(history).not.toHaveClass('career-path-waiting');
+  expect(history.children).toHaveLength(7);
+  expect(profile.getAllByRole('link')).toHaveLength(2);
+
+  render(<App />, { container, hydrate: true });
+  expect(name).toBeInTheDocument();
+  expect(title).toBeInTheDocument();
+  expect(history).toBeInTheDocument();
+});
 
 test('renders work experience on the main page before any scroll event', () => {
   render(<App />);

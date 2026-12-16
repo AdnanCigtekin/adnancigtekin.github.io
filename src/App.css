@@ -56,7 +56,24 @@
     margin: 2vh auto 0;
 }
 
+#root:not(.interactive) .tour-launch {
+    display: none;
+}
+
+@keyframes reveal-title {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+    .interactive .my-title {
+        animation-name: reveal-title;
+    }
+
+    .interactive .my-title::after {
+        content: "|";
+    }
+
     .career-path-waiting .career-node {
         transform: translateX(-100vw);
     }
