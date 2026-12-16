@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { careerInformation } from "../consts/careerInformation";
+import { careerInformation as stops } from "../consts/careerInformation";
 import { jobTitle } from "../consts/personalInformations";
 import portrait from "../resources/pp.jpg";
 import { ContactContainer } from "./ContactContainer";
 import { readLogo } from "./logoColor";
 import "./Tour.css";
-
-const stops = [...careerInformation].reverse();
 
 const profileColor = [.12, .64, 1];
 

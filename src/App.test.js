@@ -19,7 +19,7 @@ test('renders work experience on the main page before any scroll event', () => {
   expect(experience.getByText('Sep 2023-Jan 2025')).toBeVisible();
 });
 
-test('opens the optional career tour, navigates and returns to the profile', () => {
+test('starts the tour at the profile and shows the newest experience first', () => {
   render(<App />);
   const dialog = document.querySelector('dialog');
   dialog.showModal = () => dialog.setAttribute('open', '');
@@ -30,12 +30,25 @@ test('opens the optional career tour, navigates and returns to the profile', () 
   expect(dialog).not.toHaveAttribute('open');
   fireEvent.click(screen.getByRole('button', { name: 'Explore in 3D' }));
   expect(screen.getByRole('dialog')).toBeVisible();
-  const portrait = screen.getByRole('img', { name: 'Adnan Çığtekin' });
-  fireEvent.click(screen.getByRole('button', { name: 'Next stop' }));
-  expect(screen.getByRole('heading', { name: 'Ford Otosan' })).toBeVisible();
+  const tour = within(dialog);
+  const portrait = tour.getByRole('img', { name: 'Adnan Çığtekin' });
+  const next = tour.getByRole('button', { name: 'Next stop' });
+  fireEvent.click(next);
   expect(portrait).not.toBeInTheDocument();
-  expect(screen.getByRole('img', { name: 'Ford Otosan logo' })).toBeVisible();
-  fireEvent.click(screen.getByRole('button', { name: '4. Huawei' }));
+  expect(tour.getByRole('heading', { name: 'Turkcell' })).toBeVisible();
+  const logo = tour.getByRole('img', { name: 'Turkcell logo' });
+  expect(logo).toBeVisible();
+  expect(logo).toHaveAttribute('src', turkcellLogo);
+  expect(tour.getByText('Senior Developer')).toBeVisible();
+  expect(tour.getByText('Feb 2025 — Ongoing')).toBeVisible();
+  expect(tour.getByText(/billing infrastructure for Superonline/)).toBeVisible();
+  fireEvent.click(next);
+  expect(tour.getByRole('heading', { name: 'Sisal' })).toBeVisible();
+  expect(tour.getByText('Sep 2023 — Jan 2025')).toBeVisible();
+  fireEvent.keyDown(dialog, { key: 'ArrowRight' });
+  expect(tour.getByRole('heading', { name: 'Kafein' })).toBeVisible();
+  fireEvent.click(tour.getByRole('button', { name: '5. Huawei' }));
+  expect(tour.getByText('May 2022 — Sep 2022')).toBeVisible();
   const firstRole = screen.getByRole('img', { name: 'Huawei logo' });
   const context = jest.spyOn(HTMLCanvasElement.prototype, 'getContext')
     .mockReturnValue({
@@ -47,26 +60,21 @@ test('opens the optional career tour, navigates and returns to the profile', () 
   const canvas = dialog.querySelector('canvas');
   expect(dialog.style.getPropertyValue('--neon')).toBe('255, 26, 0');
   expect(canvas.dataset.color).toBe('1,0.1,0');
-  fireEvent.click(screen.getByRole('button', { name: '5. Huawei' }));
+  fireEvent.click(tour.getByRole('button', { name: '6. Huawei' }));
+  expect(tour.getByText('March 2020 — April 2022')).toBeVisible();
   // Even consecutive roles sharing a logo should restart the entrance.
   expect(screen.getByRole('img', { name: 'Huawei logo' })).not.toBe(firstRole);
-  fireEvent.click(screen.getByRole('button', { name: '2. Ford Otosan' }));
+  fireEvent.click(tour.getByRole('button', { name: '2. Turkcell' }));
   fireEvent.keyDown(dialog, { key: 'ArrowLeft' });
   expect(screen.getByRole('img', { name: 'Adnan Çığtekin' })).toBeVisible();
   expect(dialog.style.getPropertyValue('--neon')).toBe('31, 163, 255');
   expect(canvas.dataset.color).toBe('0.12,0.64,1');
-  fireEvent.click(screen.getByRole('button', { name: 'Previous stop' }));
-  expect(screen.getByRole('heading', { name: 'Turkcell' })).toBeVisible();
-  const tour = within(dialog);
-  const logo = tour.getByRole('img', { name: 'Turkcell logo' });
-  expect(logo).toBeVisible();
-  expect(logo).toHaveAttribute('src', turkcellLogo);
-  expect(tour.getByText('Senior Developer')).toBeVisible();
-  expect(tour.getByText('Feb 2025 — Ongoing')).toBeVisible();
-  expect(tour.getByText(/billing infrastructure for Superonline/)).toBeVisible();
-  fireEvent.click(screen.getByRole('button', { name: 'Previous stop' }));
-  expect(screen.getByRole('heading', { name: 'Sisal' })).toBeVisible();
-  expect(tour.getByText('Sep 2023 — Jan 2025')).toBeVisible();
+  const previous = tour.getByRole('button', { name: 'Previous stop' });
+  fireEvent.click(previous);
+  expect(tour.getByRole('heading', { name: 'Ford Otosan' })).toBeVisible();
+  expect(tour.getByRole('img', { name: 'Ford Otosan logo' })).toBeVisible();
+  fireEvent.click(previous);
+  expect(tour.getByRole('heading', { name: 'OBSS' })).toBeVisible();
   fireEvent.click(screen.getByText('← Back to site'));
   expect(screen.queryByRole('navigation', { hidden: true })).not.toBeInTheDocument();
   expect(dialog).not.toHaveAttribute('open');
